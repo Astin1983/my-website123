@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>豪品汇鲜果 - 线上水果店</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #f5f0eb;
+    color: #3d2b1f;
+  }
+
+  /* ===== 顶部 ===== */
+  .top-banner {
+    background: linear-gradient(135deg, #1b4332, #52b788);
+    padding: 40px 20px 32px;
+    text-align: center;
+    color: #fff;
+  }
+  .top-banner .avatar {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 12px;
+  }
+  .top-banner h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .top-banner p {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 6px;
+  }
+
+  /* ===== 快捷入口 ===== */
+  .quick-actions {
+    display: flex;
+    background: #fff;
+    padding: 16px 0;
+    margin: -16px 16px 0;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 2;
+  }
+  .quick-actions a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: #3d2b1f;
+  }
+  .quick-actions a .q-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .quick-actions a .q-label {
+    font-size: 12px;
+    color: #6b7d6b;
+  }
+
+  /* ===== 主体内容 ===== */
+  .content { padding: 20px 16px 100px; }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1b4332;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(27,67,50,0.2), transparent);
+  }
+
+  /* 商品卡片 */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .product-card .img-placeholder {
+    height: 120px;
+    background: linear-gradient(135deg, #fde8d0, #fce4d6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  .product-card .img-placeholder.g { background: linear-gradient(135deg, #d4e8c2, #c8e0b0); }
+  .product-card .img-placeholder.b { background: linear-gradient(135deg, #fce0d0, #f8d5c0); }
+  .product-card .body {
+    padding: 10px 12px;
+  }
+  .product-card .body h3 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .product-card .body .price {
+    color: #e76f51;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 4px;
+  }
+  .product-card .body .price .unit {
+    font-size: 12px;
+    color: #8a6b52;
+    font-weight: 400;
+  }
+  .product-card .body .tag {
+    display: inline-block;
+    background: rgba(232,131,58,0.1);
+    color: #e8833a;
+    font-size: 10px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+
+  /* 果篮专区 */
+  .basket-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    display: flex;
+    gap: 14px;
+  }
+  .basket-card .b-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #fde8d0, #fce4d6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .basket-card .b-info { flex: 1; }
+  .basket-card .b-info h3 { font-size: 14px; font-weight: 600; }
+  .basket-card .b-info p { font-size: 12px; color: #8a6b52; margin-top: 2px; }
+  .basket-card .b-info .b-price {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .basket-card .b-info .b-price .now {
+    color: #e76f51;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .basket-card .b-info .b-price .old {
+    color: #b8957a;
+    font-size: 12px;
+    text-decoration: line-through;
+  }
+
+  /* 关于我们 */
+  .about-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .about-card .info-row {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13px;
+    color: #3d2b1f;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .about-card .info-row:last-child { border-bottom: none; }
+  .about-card .info-row .label {
+    color: #8a6b52;
+    width: 60px;
+    flex-shrink: 0;
+  }
+  .about-card .info-row .value { flex: 1; }
+
+  /* ===== 底部导航 ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    display: flex;
+    padding: 8px 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    max-width: 430px;
+    margin: 0 auto;
+    z-index: 100;
+  }
+  .bottom-nav a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: #8a6b52;
+    font-size: 11px;
+  }
+  .bottom-nav a .nav-icon {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .bottom-nav a.active {
+    color: #1b4332;
+    font-weight: 600;
+  }
+
+  /* ===== 弹窗/页脚 ===== */
+  .spacer { height: 60px; }
+</style>
+</head>
+<body>
+
+<!-- 顶部 -->
+<div class="top-banner">
+  <div class="avatar">🍉</div>
+  <h1>豪品汇鲜果</h1>
+  <p>新鲜水果 · 鲜榨果汁 · 探病果篮 · 全城配送</p>
+</div>
+
+<!-- 快捷入口 -->
+<div class="quick-actions">
+  <a href="tel:13609661627">
+    <div class="q-icon">📞</div>
+    <div class="q-label">电话咨询</div>
+  </a>
+  <a href="#products">
+    <div class="q-icon">🛒</div>
+    <div class="q-label">所有商品</div>
+  </a>
+  <a href="#about">
+    <div class="q-icon">📍</div>
+    <div class="q-label">关于我们</div>
+  </a>
+  <a href="#basket">
+    <div class="q-icon">🧺</div>
+    <div class="q-label">果篮专区</div>
+  </a>
+</div>
+
+<!-- 内容 -->
+<div class="content">
+
+  <!-- 热销商品 -->
+  <div class="section-title" id="products">🍑 热销商品</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="img-placeholder">🥝</div>
+      <div class="body">
+        <h3>鲜切水果杯</h3>
+        <div class="tag">即开即食</div>
+        <div class="price">¥XX <span class="unit">/盒</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder g">🥤</div>
+      <div class="body">
+        <h3>鲜榨果汁</h3>
+        <div class="tag">不加水不加糖</div>
+        <div class="price">¥XX <span class="unit">/杯</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder b">🍊</div>
+      <div class="body">
+        <h3>鲜橙汁</h3>
+        <div class="tag">维C满满</div>
+        <div class="price">¥XX <span class="unit">/杯</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="img-placeholder">🍉</div>
+      <div class="body">
+        <h3>西瓜汁</h3>
+        <div class="tag">夏日必喝</div>
+        <div class="price">¥XX <span class="unit">/杯</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 果篮专区 -->
+  <div class="section-title" id="basket">🧺 精品果篮 · 探病送礼</div>
+  <div class="basket-card">
+    <div class="b-icon">🧺</div>
+    <div class="b-info">
+      <h3>精品果篮（中号）</h3>
+      <p>苹果🍎+橙子🍊+火龙果🔥 寓意平安红火</p>
+      <div class="b-price">
+        <span class="now">¥XX</span>
+        <span class="old">¥XX</span>
+      </div>
+    </div>
+  </div>
+  <div class="basket-card">
+    <div class="b-icon">🧺</div>
+    <div class="b-info">
+      <h3>精品果篮（大号）</h3>
+      <p>8种时令鲜果 · 送礼体面</p>
+      <div class="b-price">
+        <span class="now">¥XX</span>
+        <span class="old">¥XX</span>
+      </div>
+    </div>
+  </div>
+  <div class="basket-card">
+    <div class="b-icon">🎋</div>
+    <div class="b-info">
+      <h3>端午限定果篮</h3>
+      <p>端午特供 · 粽子搭配鲜果礼盒</p>
+      <div class="b-price">
+        <span class="now">¥XX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关于我们 -->
+  <div class="section-title" id="about">📋 联系我们</div>
+  <div class="about-card">
+    <div class="info-row">
+      <span class="label">🏪 店名</span>
+      <span class="value">豪品汇鲜果</span>
+    </div>
+    <div class="info-row">
+      <span class="label">📍 地址</span>
+      <span class="value">XX医院旁（填你的地址）</span>
+    </div>
+    <div class="info-row">
+      <span class="label">📞 电话</span>
+      <span class="value" style="color:#1b4332;font-weight:600;">13609661627</span>
+    </div>
+    <div class="info-row">
+      <span class="label">🕐 营业</span>
+      <span class="value">08:00 — 22:00</span>
+    </div>
+    <div class="info-row">
+      <span class="label">🛵 配送</span>
+      <span class="value">医院范围内免费配送</span>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<!-- 底部导航 -->
+<div class="bottom-nav">
+  <a href="#" class="active">
+    <span class="nav-icon">🏠</span>首页
+  </a>
+  <a href="#products">
+    <span class="nav-icon">🛒</span>商品
+  </a>
+  <a href="#basket">
+    <span class="nav-icon">🧺</span>果篮
+  </a>
+  <a href="tel:13609661627">
+    <span class="nav-icon">📞</span>打电话
+  </a>
+</div>
+
+</body>
+</html>
